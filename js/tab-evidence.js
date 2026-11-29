@@ -4,6 +4,24 @@
 
 let includedEvidences = [];
 let excludedEvidences = [];
+
+// 증거 명칭 통일: 버튼 표기와 유령 데이터의 기존 표기를 같은 증거로 비교합니다.
+function normalizeEvidenceName(evidence) {
+    const aliases = {
+        "DOTS": "DOTS",
+        "도트": "DOTS",
+        "도트 프로젝터": "DOTS",
+        "D.O.T.S. 프로젝터": "DOTS",
+        "손자국": "UV",
+        "UV 라이트": "UV",
+        "자외선": "UV",
+        "자외선(UV)": "UV",
+        "스피릿 박스": "SPIRIT_BOX",
+        "주파수 측정기": "SPIRIT_BOX",
+        "Spirit Box": "SPIRIT_BOX"
+    };
+    return aliases[evidence] || evidence;
+}
 let activeFilters = {
     hasAccel: false,
     hasSpecialSpeed: false,
@@ -127,11 +145,12 @@ function renderGhostList() {
     container.innerHTML = '';
 
     const filtered = GHOST_DATA.filter(ghost => {
+        const ghostEvidenceKeys = ghost.evidences.map(normalizeEvidenceName);
         for (let ev of includedEvidences) {
-            if (!ghost.evidences.includes(ev)) return false;
+            if (!ghostEvidenceKeys.includes(normalizeEvidenceName(ev))) return false;
         }
         for (let ev of excludedEvidences) {
-            if (ghost.evidences.includes(ev)) return false;
+            if (ghostEvidenceKeys.includes(normalizeEvidenceName(ev))) return false;
         }
         if (activeFilters.hasAccel && !ghost.hasAccel) return false;
         if (activeFilters.hasSpecialSpeed && !ghost.hasSpecialSpeed) return false;
@@ -165,7 +184,7 @@ function renderGhostList() {
         card.className = 'ghost-card';
 
         const evidencesHtml = ghost.evidences.map(ev => {
-            const isMatched = includedEvidences.includes(ev) ? 'matched' : '';
+            const isMatched = includedEvidences.some(selected => normalizeEvidenceName(selected) === normalizeEvidenceName(ev)) ? 'matched' : '';
             return `<span class="ev-tag ${isMatched}">${ev}</span>`;
         }).join(' ');
 
