@@ -2801,9 +2801,9 @@ body.theme-light .dayan-hero-callout,body.theme-light .dayan-tip-box{background:
     display: flex;
     flex-direction: column;
     gap: 7px;
-    max-height: 820px;
-    overflow-y: auto;
-    padding-right: 7px;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
 }
 
 .dict-scroll-list::-webkit-scrollbar {
