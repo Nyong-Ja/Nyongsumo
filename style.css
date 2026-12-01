@@ -3683,3 +3683,11 @@ body.theme-light .dict-detail-content > .dict-generic-section .dict-text strong:
         border-radius: 10px;
     }
 }
+
+/* Ghost encyclopedia: show every entry in the page flow (no nested list scroll). */
+#ghost-dictionary-container .dict-scroll-list {
+    max-height: none !important;
+    height: auto !important;
+    overflow-y: visible !important;
+    overflow-x: visible !important;
+}
