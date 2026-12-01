@@ -3649,19 +3649,19 @@ body.theme-light .dict-detail-content > .dict-generic-section .dict-text strong:
     transition: filter .18s ease, transform .18s ease, box-shadow .18s ease;
 }
 
-/* 배너 원본 1973×556 기준 클릭 영역 */
+/* main4.6.png 원본 2048×386 기준 버튼 클릭 영역 */
 .overlay-promo-download {
-    left: 2.15%;
-    top: 61.3%;
-    width: 20.9%;
-    height: 20.8%;
+    left: 49.8%;
+    top: 31%;
+    width: 22.5%;
+    height: 40%;
 }
 
 .overlay-promo-guide {
-    left: 24.15%;
-    top: 61.3%;
-    width: 15.2%;
-    height: 20.8%;
+    left: 73.2%;
+    top: 31%;
+    width: 23.5%;
+    height: 40%;
 }
 
 .overlay-promo-hotspot:hover {
