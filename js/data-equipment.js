@@ -1,7 +1,7 @@
 // ==========================================
-// 🛠️ 2. 파스모포비아 전체 21종 장비 데이터베이스
+// 🛠️ 2. 파스모포비아 전체 22종 장비 데이터베이스
 // 기준: Ty Bayn / Zero-Network + Phasmophobia Fandom Wiki
-// 수치 및 메커니즘은 2026년 9월 확인 기준
+// 수치 및 메커니즘은 2026년 12월 확인 기준
 // ==========================================
 
 const EQUIPMENT_DATA = [
@@ -592,5 +592,101 @@ const EQUIPMENT_DATA = [
             <div class="dict-section-title">3. 실전 판별 포인트</div>
             <p class="dict-text">• <strong>티어 차이는 단순한 상위호환이 아닙니다.</strong> 같은 장비라도 전자기기 여부, 감지 방식, 설치 방식이 달라 실제 조사법이 달라질 수 있습니다.<br>• 수치가 적용되는 범위는 장비의 <strong>티어·유령 상태·난이도</strong>에 따라 달라질 수 있으므로, 특정 유령의 특수 능력과 함께 확인하세요.</p>
         `
-    }
+    },
+    {
+        name: "다우징 로드",
+        category: "정보 수집 / 대형 맵 탐색",
+        t1: "Tier 1: 레벨 45 해금 / $60 / 탐지 정확도 낮음 / 실제 뼈 감지 약 12m / 정지 상태에서 사용",
+        t2: "Tier 2: 레벨 60 해금 / $60 / 탐지 정확도 보통 / 실제 뼈 감지 약 19m / 층 구분 / 정지 상태에서 사용",
+        t3: "Tier 3: 레벨 75 해금 / $60 / 탐지 정확도 높음 / 실제 뼈 감지 약 25m / 층 구분 / 이동 중 사용 가능",
+        isDetailed: true,
+        detailedHtml: `
+            <div class="dict-section-title">1. 핵심 수치 및 기본 정보</div>
+            <div style="overflow-x:auto; margin-bottom:12px;">
+                <table style="width:100%; border-collapse:collapse; font-size:0.88rem; color:#d4d4d8; text-align:left;">
+                    <thead><tr style="border-bottom:1.5px solid var(--accent-vibrant); color:var(--accent-light);">
+                        <th style="padding:6px 8px;">구분</th><th style="padding:6px 8px;">Tier I</th><th style="padding:6px 8px;">Tier II</th><th style="padding:6px 8px;">Tier III</th>
+                    </tr></thead>
+                    <tbody>
+                        <tr><td style="padding:6px 8px;font-weight:700;color:#fff;">해금 레벨</td><td style="padding:6px 8px;">45</td><td style="padding:6px 8px;">60</td><td style="padding:6px 8px;">75</td></tr>
+                        <tr><td style="padding:6px 8px;font-weight:700;color:#fff;">구매 가격</td><td style="padding:6px 8px;">$60</td><td style="padding:6px 8px;">$60</td><td style="padding:6px 8px;">$60</td></tr>
+                        <tr><td style="padding:6px 8px;font-weight:700;color:#fff;">정확도</td><td style="padding:6px 8px;">낮음</td><td style="padding:6px 8px;">보통</td><td style="padding:6px 8px;">높음</td></tr>
+                        <tr><td style="padding:6px 8px;font-weight:700;color:#fff;">저널/상점 표시 탐지 거리</td><td style="padding:6px 8px;">17.5m</td><td style="padding:6px 8px;">33m</td><td style="padding:6px 8px;">60m</td></tr>
+                        <tr><td style="padding:6px 8px;font-weight:700;color:#fff;">실험상 뼈 감지 거리</td><td style="padding:6px 8px;">약 12m</td><td style="padding:6px 8px;">약 19m</td><td style="padding:6px 8px;">약 25m</td></tr>
+                        <tr><td style="padding:6px 8px;font-weight:700;color:#fff;">뼈 방향을 향했을 때 교차</td><td style="padding:6px 8px;">약 10m 이내</td><td style="padding:6px 8px;">약 15m 이내</td><td style="padding:6px 8px;">약 20m 이내</td></tr>
+                        <tr><td style="padding:6px 8px;font-weight:700;color:#fff;">방향 판정 오차 범위</td><td style="padding:6px 8px;">약 110°</td><td style="padding:6px 8px;">약 30°</td><td style="padding:6px 8px;">약 30°</td></tr>
+                        <tr><td style="padding:6px 8px;font-weight:700;color:#fff;">방향과 관계없이 교차</td><td style="padding:6px 8px;">약 7m 이내 또는 같은 방</td><td style="padding:6px 8px;">약 4m 이내 또는 같은 방</td><td style="padding:6px 8px;">약 2m 이내</td></tr>
+                        <tr><td style="padding:6px 8px;font-weight:700;color:#fff;">층 구분</td><td style="padding:6px 8px;">불가능</td><td style="padding:6px 8px;">가능</td><td style="padding:6px 8px;">가능</td></tr>
+                        <tr><td style="padding:6px 8px;font-weight:700;color:#fff;">이동 중 감지</td><td style="padding:6px 8px;">불가능</td><td style="padding:6px 8px;">불가능</td><td style="padding:6px 8px;">가능</td></tr>
+                        <tr><td style="padding:6px 8px;font-weight:700;color:#fff;">사냥 중 유령 감지 거리</td><td style="padding:6px 8px;">약 22m</td><td style="padding:6px 8px;">약 34m</td><td style="padding:6px 8px;">약 45m</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="dict-text"><strong>기본 정보:</strong> 다우징 로드는 뼈의 위치를 찾는 선택 장비입니다. 증거를 제공하지 않으며, 계약당 최대 2개까지 가져갈 수 있습니다. 세 티어 모두 장비 구매 가격은 $60입니다. 주로 브라운스톤 고등학교처럼 뼈 생성 위치가 넓게 분포하는 대형 맵에서 탐색 시간을 줄이는 용도로 사용합니다.</p>
+            <p class="dict-text" style="margin-top:8px;"><strong>거리 수치 주의:</strong> 게임 내 저널/상점에 표시되는 거리는 17.5m / 33m / 60m이지만, Phasmophobia Wiki 및 Phasmopedia의 실험 자료에서 보고된 실제 뼈 감지 범위는 약 12m / 19m / 25m입니다. 일본어 Gamerch에서는 약 11m / 16.5m / 22m로 기록되어 측정 결과에 차이가 있습니다. 표시 거리와 실험상 감지 범위를 동일한 수치로 취급하지 마세요.</p>
+
+            <div class="dict-section-title">2. 외형 및 티어별 차이</div>
+            <ul style="padding-left:20px; margin-bottom:10px;">
+                <li><strong>Tier 1 - 나무와 구리:</strong> 나무와 구리로 만든 기본형입니다. 탐지 범위와 방향 판정 정밀도가 가장 낮으며, 대략적인 방향을 좁히는 데 적합합니다.</li>
+                <li style="margin-top:6px;"><strong>Tier 2 - 고품질 구리:</strong> 고품질 구리로 제작되어 탐지 범위와 정확도가 향상됩니다. 뼈가 현재 플레이어와 다른 층에 있으면 위쪽 또는 아래쪽으로 기울어 층을 구분할 수 있습니다.</li>
+                <li style="margin-top:6px;"><strong>Tier 3 - 수제 다우징 로드:</strong> 구리선이 추가로 감겨 있고 수정 장식이 더해진 형태입니다. 가장 높은 정확도를 제공하며, 이동 중에도 뼈를 탐지할 수 있습니다.</li>
+            </ul>
+
+            <div class="dict-section-title">3. 사용법 및 작동 메커니즘</div>
+            <p class="dict-text">다우징 로드를 손에 들면 별도의 버튼을 누르지 않아도 자동으로 작동합니다. 뼈가 감지 범위 밖에 있을 때는 두 개의 막대가 대체로 평행한 상태로 천천히 좌우로 흔들립니다. 뼈가 감지 범위 안에 들어오면 막대가 떨리기 시작하고 평행 상태에서 벗어납니다.</p>
+            <ul style="padding-left:20px; margin-bottom:10px;">
+                <li><strong>평행하게 흔들림:</strong> 뼈가 감지 범위 밖에 있거나 현재 방향에서 유효한 반응이 없는 상태입니다.</li>
+                <li><strong>떨림 및 막대가 벌어짐:</strong> 뼈가 감지 범위 안에 들어왔다는 신호입니다. 이 단계만으로 정확한 방향을 확정할 수는 없습니다.</li>
+                <li><strong>막대가 교차:</strong> 뼈가 있는 방향을 향하고 있다는 의미입니다. 가까워질수록 방향을 바꾸어도 교차 상태가 유지될 수 있습니다.</li>
+                <li><strong>위·아래로 기울어짐:</strong> 2·3티어에서 뼈가 현재 층보다 위층 또는 아래층에 있다는 표시입니다. 뼈가 같은 층에 있으면 기울기가 사라집니다.</li>
+            </ul>
+            <p class="dict-text">뼈 감지는 바닥이나 천장을 사이에 두고도 작동할 수 있습니다. 따라서 현재 층에서 반응이 있다고 해서 반드시 같은 층에 뼈가 있는 것은 아닙니다. 1티어는 층을 구분할 수 없으므로 다른 층까지 직접 확인해야 합니다.</p>
+
+            <div class="dict-section-title">4. 티어별 교차 조건과 정지 조건</div>
+            <p class="dict-text">뼈를 바라볼 때 막대가 교차하는 거리는 1티어 약 10m, 2티어 약 15m, 3티어 약 20m입니다. 방향 판정의 오차 범위는 1티어가 약 110°로 넓고, 2·3티어는 약 30°로 더 좁습니다. 따라서 1티어는 대략적인 방향을 찾는 용도로 사용하고, 2·3티어는 보다 정확한 방향을 잡는 데 유리합니다.</p>
+            <p class="dict-text">아주 가까워지면 바라보는 방향과 관계없이 막대가 계속 교차합니다. 1티어는 약 7m 이내, 2티어는 약 4m 이내, 3티어는 약 2m 이내에서 이런 반응이 나타납니다. 또한 1·2티어는 뼈와 같은 방에 있고 감지 범위 안에 있을 때도 방향과 관계없이 교차 상태가 유지될 수 있습니다.</p>
+            <p class="dict-text"><strong>정지 조건:</strong> 1·2티어는 플레이어가 완전히 멈춰 있어야 뼈를 감지합니다. 걸으면서 사용하면 탐지 반응을 얻을 수 없으므로, 몇 걸음 이동한 뒤 멈춰 방향을 다시 확인하는 방식으로 사용하세요. 3티어만 이동 중에도 감지가 가능합니다.</p>
+
+            <div class="dict-section-title">5. 사냥 중 유령 감지 기능</div>
+            <p class="dict-text">유령이 사냥을 시작하면 다우징 로드는 뼈 감지를 중단하고 유령을 감지하는 기능으로 전환됩니다. 유령의 방향을 가리키는 경고 장비처럼 사용할 수 있으며, 감지 거리는 뼈 탐지 거리와 다릅니다.</p>
+            <ul style="padding-left:20px; margin-bottom:10px;">
+                <li><strong>Tier 1:</strong> 약 22m 이내의 유령 감지</li>
+                <li><strong>Tier 2:</strong> 약 34m 이내의 유령 감지</li>
+                <li><strong>Tier 3:</strong> 약 45m 이내의 유령 감지</li>
+            </ul>
+            <p class="dict-text">사냥 중에는 유령에 반응하므로 이 기능을 이용해 뼈의 위치를 계속 찾을 수는 없습니다. 또한 유령의 종류를 판별하는 증거가 아니며, 사냥 중 유령의 접근 방향을 파악하는 보조 수단으로만 활용해야 합니다.</p>
+
+            <div class="dict-section-title">6. 실전 탐색 방법 및 활용 팁</div>
+            <ol style="padding-left:20px; margin-bottom:10px;">
+                <li>대형 맵에서는 맵 중앙이나 여러 구역으로 이동하기 쉬운 지점에서 탐색을 시작합니다.</li>
+                <li>1·2티어는 멈춰 선 상태에서 천천히 360도 회전하며 막대가 교차하는 방향을 확인합니다.</li>
+                <li>교차 방향으로 몇 미터 이동한 다음 다시 멈춰 방향을 확인합니다. 한 번의 반응만 믿고 계속 이동하지 말고, 여러 차례 방향을 재확인하세요.</li>
+                <li>2·3티어 막대가 위나 아래로 기울면 해당 방향의 층으로 이동합니다. 층이 바뀐 뒤 기울기가 사라지는지 확인합니다.</li>
+                <li>1·2티어가 방향과 관계없이 계속 교차한다면 같은 방 또는 매우 가까운 거리까지 접근했을 가능성이 높습니다. 방 안의 바닥과 가구 주변을 직접 살펴보세요.</li>
+                <li>뼈를 발견하면 먼저 사진을 촬영한 뒤 회수하세요. 사진 보상과 뼈 회수 보상을 함께 얻을 수 있습니다.</li>
+            </ol>
+            <p class="dict-text"><strong>추천 활용 맵:</strong> 뼈 생성 위치가 넓게 분포하는 브라운스톤 고등학교 등 대형 맵에서 특히 유용합니다. 작은 맵에서도 사용할 수 있지만, 맵 구조와 뼈 생성 후보 위치를 이미 알고 있다면 탐색 시간 절약 효과는 상대적으로 작을 수 있습니다.</p>
+
+            <div class="dict-section-title">7. 자주 하는 오해 및 실전 판별 포인트</div>
+            <ul style="padding-left:20px; margin-bottom:10px;">
+                <li><strong>저널의 17.5m / 33m / 60m가 실제 뼈 감지 거리인가?</strong><br>저널/상점 표기 거리와 커뮤니티 실험에서 확인한 감지 범위는 일치하지 않습니다. 실험 자료에서는 약 12m / 19m / 25m가 보고되어 있으므로 두 수치를 분리해서 이해해야 합니다.</li>
+                <li style="margin-top:6px;"><strong>막대가 교차하면 바로 발밑에 뼈가 있는가?</strong><br>아닙니다. 교차는 방향을 향하고 있다는 신호일 수 있으며, 1·2티어는 같은 방에 들어온 것만으로도 교차가 유지될 수 있습니다. 방 안에서 뼈를 직접 찾아야 합니다.</li>
+                <li style="margin-top:6px;"><strong>1티어로 다른 층의 뼈를 찾을 수 있는가?</strong><br>뼈 감지 자체는 층을 가로질러 작동할 수 있지만, 1티어는 위·아래층을 표시하지 않습니다. 2·3티어는 막대의 기울기로 층을 구분할 수 있습니다.</li>
+                <li style="margin-top:6px;"><strong>1·2티어를 들고 걸어도 탐지되는가?</strong><br>아닙니다. 뼈 탐지 반응을 얻으려면 정지해야 합니다. 이동하면서 탐지할 수 있는 티어는 3티어뿐입니다.</li>
+                <li style="margin-top:6px;"><strong>사냥 중에도 뼈를 찾을 수 있는가?</strong><br>아닙니다. 사냥 중에는 뼈 대신 유령을 감지합니다.</li>
+                <li style="margin-top:6px;"><strong>다우징 로드로 유령 종류를 판별할 수 있는가?</strong><br>불가능합니다. 증거 장비가 아니며, 사냥 중 유령의 방향을 알려주는 보조 기능만 제공합니다.</li>
+            </ul>
+
+            <div class="dict-section-title">8. 자료 출처 및 수치 검증</div>
+            <p class="dict-text">공식 개발팀은 다우징 로드의 목적과 티어별 정확도 차이, 대형 맵에서의 활용 및 3티어의 층 안내 기능을 소개했습니다. 세부 거리와 교차 조건은 위키 및 커뮤니티 실험 자료를 참고했습니다.</p>
+            <ul style="padding-left:20px; margin-bottom:10px;">
+                <li><a href="https://kineticgames.co.uk/news/phasmophobia-development-preview-22" target="_blank" rel="noopener noreferrer">Kinetic Games - Development Preview #22</a></li>
+                <li><a href="https://phasmophobia.fandom.com/wiki/Dowsing_Rods" target="_blank" rel="noopener noreferrer">Phasmophobia Wiki - Dowsing Rods</a></li>
+                <li><a href="https://phasmopedia.com/en/equipment/dowsing-rods/" target="_blank" rel="noopener noreferrer">Phasmopedia - Dowsing Rods</a></li>
+                <li><a href="https://gamerch.com/phasmophobiajp/1036127" target="_blank" rel="noopener noreferrer">Phasmophobia 日本語Wiki - ダウジングロッド</a></li>
+                <li><a href="https://www.destructoid.com/how-to-use-dowsing-rods-in-phasmophobia/" target="_blank" rel="noopener noreferrer">Destructoid - How to use Dowsing Rods</a></li>
+            </ul>
+            <p class="dict-text" style="font-size:0.82rem; color:var(--text-secondary);">※ 실험 거리는 커뮤니티 측정값이며 공식 개발팀이 보증한 고정 수치가 아닙니다. 측정 방식과 게임 업데이트에 따라 차이가 발생할 수 있습니다. 위키의 실험 자료를 참고해 작성했습니다.</p>
+        `
+    },
 ];
