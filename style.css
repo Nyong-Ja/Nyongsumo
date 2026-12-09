@@ -4176,3 +4176,20 @@ body.theme-default .overlay-promo-guide {
     min-width: 0;
     box-sizing: border-box;
 }
+
+/* 증거 선택 패널도 메뉴가 고정된 뒤 순서대로 따라오도록 */
+#tab-evidence .left-panel {
+    position: sticky;
+    top: 76px;
+    z-index: 40;
+    align-self: stretch;
+    background-color: var(--card-bg);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+/* 작은 화면에서는 상단 메뉴 바로 아래 간격을 조금 줄임 */
+@media (max-width: 700px) {
+    #tab-evidence .left-panel {
+        top: 70px;
+    }
+}
