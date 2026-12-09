@@ -3750,3 +3750,82 @@ body.theme-light .title-section .sub-title {
     color: #475569;
     text-shadow: none;
 }
+
+/* =========================================
+   유령 도감 - 라이트 테마 전용 색상 조정
+   선택 목록과 유령 영상 링크를 밝은 배경에 맞춰 통일
+   ========================================= */
+body.theme-light .dict-list-item {
+    background: #ffffff;
+    border-color: #d7dbea;
+    color: #1e293b;
+}
+
+body.theme-light .dict-list-item:hover {
+    background: #f8f7ff;
+    border-color: #a78bfa;
+    box-shadow: 0 3px 12px rgba(99, 102, 241, 0.10);
+}
+
+body.theme-light .dict-list-item.active {
+    background: linear-gradient(100deg, #eeeaff 0%, #f7f5ff 100%);
+    border-color: #8b75e8;
+    color: #312e55;
+    box-shadow: 0 3px 14px rgba(99, 102, 241, 0.14);
+}
+
+body.theme-light .dict-list-item.active .dict-list-number {
+    background: #ded7ff;
+    color: #5140b8;
+}
+
+body.theme-light .dict-list-item.active .dict-list-name strong {
+    color: #312e55;
+}
+
+body.theme-light .dict-list-item.active .dict-list-name small {
+    color: #64708a;
+}
+
+body.theme-light .dict-list-item.active .dict-list-arrow {
+    color: #6552c8;
+}
+
+/* 유령 필살기 영상 링크: 라이트 테마 */
+body.theme-light .dict-ghost-video-banner {
+    background: linear-gradient(110deg, #f1edff 0%, #f8f6ff 100%);
+    border-color: #c8bdf5;
+    color: #312e55;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.12);
+}
+
+body.theme-light .dict-ghost-video-banner:hover {
+    background: linear-gradient(110deg, #e9e3ff 0%, #f2efff 100%);
+    border-color: #9b87eb;
+    box-shadow: 0 7px 18px rgba(99, 102, 241, 0.18);
+}
+
+body.theme-light .dict-ghost-video-banner .yt-banner-icon {
+    background: #6552c8;
+    color: #ffffff;
+}
+
+body.theme-light .dict-ghost-video-banner .yt-banner-title {
+    color: #312e55;
+}
+
+body.theme-light .dict-ghost-video-banner .yt-banner-sub {
+    color: #64708a;
+}
+
+body.theme-light .dict-ghost-video-banner .yt-banner-arrow {
+    background: #e4ddff;
+    border-color: #c5b8f5;
+    color: #5140b8;
+}
+
+body.theme-light .dict-ghost-video-banner:hover .yt-banner-arrow {
+    background: #6552c8;
+    border-color: #6552c8;
+    color: #ffffff;
+}
