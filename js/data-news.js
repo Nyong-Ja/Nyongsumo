@@ -7,6 +7,169 @@ const NEWS_DATA = [
     {
         category: "Phasmophobia",
         icon: "👻",
+        date: "2026. 12. 8.",
+        title: "파스모포비아 v0.21.0.0 - 12월 업데이트 패치 노트",
+        desc: "42 엣지필드 로드 리워크, 플레이어 캐릭터 비주얼 업데이트, Winter's Jest 2026 및 유령·장비·맵·VR 관련 버그 수정",
+        img: "https://kineticgames.co.uk/payload-api/media/file/phas_edgefield_keyart_16x9.webp",
+        url: "https://kineticgames.co.uk/news/phasmophobia-v02100-december-update-patch-notes",
+        detailedHtml: `
+            <div class="news-section-box">
+                <div class="news-sub-title">1. 업데이트 개요 (OVERVIEW)</div>
+                <p>2026년 12월 8일 적용된 <strong>파스모포비아 v0.21.0.0 12월 업데이트</strong>는 2026년 마지막 업데이트로, <strong>42 엣지필드 로드 리워크</strong>와 <strong>플레이어 캐릭터 비주얼 업데이트</strong>, 겨울 시즌 이벤트 <strong>Winter's Jest 2026</strong>가 포함되었습니다.</p>
+                <p style="margin-top: 8px;">엣지필드 로드는 기존 전체적인 맵 구조를 유지하면서 그래픽과 오브젝트를 전면 개선했으며, 지하실과 주방 등 일부 공간이 재설계되었습니다. 플레이어 캐릭터에는 새로운 셰이더와 재질이 적용되고 커스터마이징 상점 UI가 개편되었습니다.</p>
+                <p style="margin-top: 8px;">이와 함께 일반, 캐릭터, 장비, 유령, 맵, VR 및 콘솔 관련 버그가 수정되었습니다. 이번 패치의 유령 관련 수정은 유레이 사냥 중 문 소리 문제와 고스트 이벤트 종료 문제, 크람푸스의 이름 및 모델 표시 관련 사항입니다.</p>
+            </div>
+
+            <div class="news-section-box">
+                <div class="news-sub-title">2. 신규 콘텐츠 및 기능 (NEW CONTENT)</div>
+                <ul style="padding-left: 20px; margin-bottom: 10px;">
+                    <li><strong>42 엣지필드 로드 리워크:</strong> 맵 전체의 비주얼이 새로운 에셋으로 교체되었으며, 상호작용할 수 있는 오브젝트와 발견할 수 있는 비밀 요소가 추가되었습니다. 전체적인 맵 구조는 기존과 유사하지만 지하실과 주방을 포함한 일부 구역이 재설계되어 장소마다 고유한 분위기와 경험을 제공하도록 개선되었습니다.</li>
+                    <li style="margin-top: 8px;"><strong>플레이어 캐릭터 비주얼 업데이트:</strong> 캐릭터의 신체, 의상, 눈, 머리카락에 새로운 셰이더와 재질이 적용되어 모델의 시각적 품질이 향상되었습니다. 각 캐릭터의 얼굴도 개선되어 기본 캐릭터 모델 간의 개성이 더욱 뚜렷해졌습니다.</li>
+                    <li style="margin-top: 8px;"><strong>커스터마이징 상점 UI 개편:</strong> 신규 코스튬과 색상 및 질감 옵션을 쉽게 탐색할 수 있도록 상점 UI가 개편되었습니다. 총 50종의 신규 코스튬이 추가되었으며, 코스튬 카테고리가 더욱 명확하게 구분됩니다. 상의는 이너웨어와 아우터로 분리되고 신발은 별도 카테고리로 분리되었습니다. 반지 등 액세서리의 착용 위치 선택지도 개선되었으며, 보유하지 않은 아이템을 장착하려 할 때 필요한 아이템을 안내하는 경고 메시지가 표시됩니다.</li>
+                    <li style="margin-top: 8px;"><strong>Winter's Jest 2026:</strong> 크람푸스가 돌아오는 겨울 시즌 이벤트입니다. 이벤트 기간 동안 포인트를 획득하고 커뮤니티 목표를 달성하면 새로운 꾸미기 보상을 받을 수 있습니다. 이벤트 기간에 포인트를 기여했고 커뮤니티 목표가 달성되었다면, 이벤트 종료 후에도 다음 접속 시 보상을 수령할 수 있습니다.</li>
+                </ul>
+                <p><strong>&lt;Winter's Jest 2026 참고 일정&gt;</strong></p>
+                <ul style="padding-left: 20px; margin-bottom: 10px;">
+                    <li>이벤트 기간: 2026년 12월 8일 ~ 2027년 1월 5일</li>
+                    <li>트위치 드롭스: 2026년 12월 15일까지 진행되며, 파스모포비아 방송을 총 2시간 시청하면 게임 내 아이템을 획득할 수 있습니다.</li>
+                    <li>더블 XP 주말: 2026년 12월 11일~14일, 12월 18일~21일, 12월 25일~28일, 2027년 1월 1일~4일</li>
+                    <li>신규 이벤트 보상에는 크람푸스 워치 ID 카드 및 배지 세트가 포함됩니다.</li>
+                </ul>
+            </div>
+
+            <div class="news-section-box">
+                <div class="news-sub-title">3. 일반 버그 수정 (GENERAL FIXES)</div>
+                <ul style="padding-left: 20px; margin-bottom: 10px;">
+                    <li>색맹 모드가 올바르게 작동하지 않던 문제를 수정했습니다.</li>
+                    <li>이벤트가 종료된 후에도 신규 플레이어에게 'Phasmophobia by Alan Wake' 이벤트 ID 카드와 배지가 지급되던 문제를 수정했습니다.</li>
+                    <li>빠른 장비 구성(Quick Loadouts)에 삼각대 항목이 표시되지 않던 문제를 수정했습니다.</li>
+                    <li>메뉴 게시판에 포커스를 두지 않은 상태에서 계약을 시작하면 심각한 화면 끊김이 발생하던 문제를 수정했습니다.</li>
+                    <li>일부 삼각대를 떨어뜨렸을 때 트럭 내 원래 위치로 되돌아가던 문제를 수정했습니다.</li>
+                    <li>다우징 로드 잠금 해제 시 플레이어에게 알림이 표시되지 않던 문제를 수정했습니다.</li>
+                    <li>멀티플레이에서 새로 참가한 플레이어의 캐릭터 모델이 커스터마이징 메뉴에 표시되는 방장의 ID 사진을 덮어쓰던 문제를 수정했습니다.</li>
+                    <li>사망한 플레이어의 저널이 계속 표시되던 문제를 수정했습니다.</li>
+                    <li>멀티플레이에서 플레이어 연결이 끊겼을 때 저널의 버튼이 작동하지 않던 문제를 수정했습니다.</li>
+                    <li>장비를 사용하는 도중 소품으로 전환하면 플레이어의 손이 원래 위치로 돌아오지 않던 애니메이션 문제를 수정했습니다.</li>
+                    <li>아이템 배치 입력을 누르면 워치 확인 애니메이션이 중단되던 문제를 수정했습니다.</li>
+                    <li>워치를 확인하면서 인벤토리를 전환할 때 왼팔이 떨리던 애니메이션 문제를 수정했습니다.</li>
+                    <li>멀티플레이 창고의 게시판에 연결된 실이 강퇴 알림(Kicked)을 가리던 문제를 수정했습니다.</li>
+                </ul>
+            </div>
+
+            <div class="news-section-box">
+                <div class="news-sub-title">4. 플레이어 캐릭터 수정 (PLAYER CHARACTER FIXES)</div>
+                <ul style="padding-left: 20px; margin-bottom: 10px;">
+                    <li>여성 캐릭터 모델에서 Alan Wake 바지가 스웨터를 뚫고 나오던 문제를 수정했습니다.</li>
+                    <li>일부 스웨터가 Alan Wake 벨트를 뚫고 나오던 문제를 수정했습니다.</li>
+                    <li>메이플 롯지 모자의 이름과 설명이 잘못 표시되던 문제를 수정했습니다.</li>
+                    <li>2티어 UV 라이트 사용 시 플레이어의 손이 부자연스럽게 되돌아가던 애니메이션 문제를 수정했습니다.</li>
+                    <li>커스텀 이동 속도와 플레이어의 걷기 및 달리기 애니메이션이 일치하지 않던 문제를 수정했습니다.</li>
+                    <li>웅크린 상태에서 달릴 때 사가 앤더슨의 FBI 재킷이 플레이어 시야를 크게 가리던 문제를 수정했습니다.</li>
+                    <li>뮤직 박스를 들고 아래를 바라볼 때 플레이어의 팔꿈치가 모델을 뚫고 나오던 문제를 수정했습니다.</li>
+                    <li>여성 캐릭터 모델에서 사가 앤더슨의 FBI 재킷이 일부 티셔츠를 뚫고 나오던 문제를 수정했습니다.</li>
+                    <li>모자를 착용했을 때 키라 칼사다 캐릭터 모델의 머리카락 일부가 모자를 뚫고 나오던 문제를 수정했습니다.</li>
+                </ul>
+            </div>
+
+            <div class="news-section-box">
+                <div class="news-sub-title">5. 장비 버그 수정 (EQUIPMENT FIXES)</div>
+                <ul style="padding-left: 20px; margin-bottom: 10px;">
+                    <li>상점 및 장비 관리자에서 3티어 다우징 로드 아이콘이 누락되던 문제를 수정했습니다.</li>
+                    <li>3티어 정신력 회복제를 사용해도 소리가 재생되지 않던 문제를 수정했습니다.</li>
+                    <li>1·2티어 비디오카메라의 열기/닫기 애니메이션 도중 카메라를 떨어뜨려도 애니메이션이 취소되지 않던 문제를 수정했습니다.</li>
+                    <li>상점에서 다우징 로드의 거리 값이 잘못 표시되던 문제를 수정했습니다.</li>
+                    <li>위를 바라보면서 뒤로 걸을 때 장비가 위아래로 흔들리던 문제를 수정했습니다.</li>
+                    <li>향초를 사용한 뒤 3티어 점화기의 뚜껑이 열린 상태로 남아 있던 문제를 수정했습니다.</li>
+                    <li>3티어 사운드 레코더로 녹음할 때 잘못된 애니메이션이 재생되던 문제를 수정했습니다.</li>
+                    <li>장비를 전환할 때 1티어 EMF 리더의 손에 들고 있는 애니메이션이 잘못 표시되던 문제를 수정했습니다.</li>
+                </ul>
+            </div>
+
+            <div class="news-section-box">
+                <div class="news-sub-title">6. 유령 버그 수정 (GHOST FIXES)</div>
+                <ul style="padding-left: 20px; margin-bottom: 10px;">
+                    <li><strong>유레이:</strong> 멀티플레이에서 유레이가 사냥을 시작하면 방장이 아닌 플레이어에게 문 삐걱거리는 소리가 계속 재생되던 문제를 수정했습니다.</li>
+                    <li><strong>고스트 이벤트:</strong> 유령이 플레이어에게 다가왔을 때 고스트 이벤트가 항상 정상적으로 종료되지 않던 문제를 수정했습니다.</li>
+                    <li><strong>크람푸스:</strong> 크람푸스가 남성 및 여성 유령의 이름과 모델로 모두 나타나도록 수정했습니다.</li>
+                </ul>
+                <p style="margin-top: 8px;"><strong>참고:</strong> 이번 유령 관련 항목은 버그 수정이며, 유레이의 고유 능력이나 사냥 조건, 이동 속도 등 유령 메커니즘의 밸런스 변경은 포함되어 있지 않습니다.</p>
+            </div>
+
+            <div class="news-section-box">
+                <div class="news-sub-title">7. 맵 및 장소 버그 수정 (LOCATION FIXES)</div>
+                <ul style="padding-left: 20px; margin-bottom: 10px;">
+                    <li><strong>10 Ridgeview Court:</strong> 트럭에서 현관으로 접근할 때 현관 조명이 그림자를 드리우지 않던 문제를 수정했습니다.</li>
+                    <li><strong>10 Ridgeview Court:</strong> 마스터 침실의 빛이 주방으로 새어 나오던 문제를 수정했습니다.</li>
+                    <li><strong>Prison Restricted:</strong> 저주받은 사냥 중 문에 잠금 아이콘이 표시되지 않던 문제를 수정했습니다.</li>
+                    <li><strong>Prison:</strong> 입구의 소품 아래에 타로 카드가 생성되어 보이지 않던 문제를 수정했습니다.</li>
+                    <li><strong>Sunny Meadows:</strong> 여러 방 사이로 빛이 새어 나오거나 일부 광원이 계속 켜져 있는 문제, 날씨 조명이 다른 방으로 새어 들어오던 문제 등 조명 관련 오류를 수정했습니다.</li>
+                    <li><strong>Point Hope:</strong> 일부 전등 스위치의 UV 지문을 사진으로 촬영할 수 없던 문제를 수정했습니다.</li>
+                    <li><strong>13 Willow Street:</strong> 조명이 켜져 있을 때 스튜디오 창문에 잘못된 반사가 표시되던 문제를 수정했습니다.</li>
+                    <li><strong>Brownstone High School:</strong> 플레이어가 은신처 선반 위로 올라갈 수 있던 문제를 수정했습니다.</li>
+                    <li><strong>Grafton Farmhouse:</strong> 은신처가 막혔을 때 냉장고 문이 제대로 작동하지 않던 문제를 수정했습니다.</li>
+                    <li><strong>Point Hope:</strong> 계단 옆 랜턴실 벽에 플레이어가 끼일 수 있던 문제를 수정했습니다.</li>
+                    <li><strong>Point Hope:</strong> 일부 소품이 매우 가까운 거리에서 사라지던 문제를 수정했습니다.</li>
+                    <li><strong>Bleasdale Farmhouse:</strong> 다락 공간의 냉동고 문을 완전히 열었을 때 벽과 겹치던 문제를 수정했습니다.</li>
+                    <li><strong>6 Tanglewood Drive:</strong> 가로등이 컬링되어 성능 문제가 발생하던 문제를 수정했습니다.</li>
+                    <li><strong>Nell's Diner:</strong> 금고 비밀번호를 입력하면 플레이어의 카메라 시점이 고정될 수 있던 문제를 수정했습니다.</li>
+                    <li><strong>Nell's Diner:</strong> 소변기가 소리 없이 계속 물을 흘려보내던 문제를 수정했습니다.</li>
+                    <li><strong>Bleasdale Farmhouse:</strong> 다락 침실의 양초 불꽃 텍스처가 양면으로 표시되지 않던 문제를 수정했습니다.</li>
+                    <li><strong>Point Hope:</strong> 당구공이 일관되지 않게 나타나거나 사라지던 문제를 수정했습니다.</li>
+                    <li><strong>Point Hope:</strong> 거실의 작은 보트 소품이 일관되지 않게 나타나거나 사라지던 문제를 수정했습니다.</li>
+                    <li><strong>10 Ridgeview Court:</strong> 찬장과 수납장 문에서 소리가 재생되지 않던 문제를 수정했습니다.</li>
+                </ul>
+            </div>
+
+            <div class="news-section-box">
+                <div class="news-sub-title">8. VR 버그 수정 (VR FIXES)</div>
+                <ul style="padding-left: 20px; margin-bottom: 10px;">
+                    <li>장비를 들고 있던 플레이어가 연결을 종료하면 장비가 공중에 떠 있던 문제를 수정했습니다.</li>
+                    <li>연결이 끊긴 플레이어가 떨어뜨린 장비를 다른 플레이어가 집을 수 없던 문제를 수정했습니다.</li>
+                    <li>실제 몸을 돌리거나 컨트롤러를 이용해 회전할 때 정상적으로 작동하지 않던 문제를 수정했습니다.</li>
+                    <li>포물선 마이크 2개를 켠 뒤 하나를 끄면 먹먹한 오디오 효과가 사라지던 문제를 수정했습니다.</li>
+                    <li>원숭이 손의 '떠나고 싶어(I Wish to Leave)' 소원을 사용해도 플레이어의 이동 속도가 느려지지 않던 문제를 수정했습니다.</li>
+                    <li>텐트 근처에서 카메라를 집으면 카메라가 작동하지 않던 문제를 수정했습니다.</li>
+                    <li>PS VR2에서 멀티플레이 계약을 종료할 때 플레이어 메뉴가 열려 있으면 메뉴를 숨길 수 없던 문제를 수정했습니다.</li>
+                    <li>일부 모자가 2티어 헤드기어의 조명을 가리던 문제를 수정했습니다.</li>
+                </ul>
+            </div>
+
+            <div class="news-section-box">
+                <div class="news-sub-title">9. 콘솔 전용 버그 수정 (CONSOLE SPECIFIC FIXES)</div>
+                <ul style="padding-left: 20px; margin-bottom: 10px;">
+                    <li>콘솔 플레이어의 로비에서 붐박스가 표시되지 않던 문제를 수정했습니다.</li>
+                    <li><strong>Xbox:</strong> 브라운스톤 고등학교 1번 교실의 특정 위치에서 플레이어가 끼일 수 있던 문제를 수정했습니다.</li>
+                    <li><strong>PS5:</strong> 6 Tanglewood Drive의 다용도실 문 옆에 있는 두 개의 전등 스위치가 빨간색으로 빛나던 문제를 수정했습니다.</li>
+                    <li><strong>PS5:</strong> 13 Willow Street에서 유령 거울을 처음 사용한 뒤 플레이어의 손 애니메이션이 멈출 수 있던 문제를 수정했습니다.</li>
+                </ul>
+            </div>
+
+            <div class="news-section-box" style="margin-top: 14px;">
+                <div class="news-sub-title">10. 알려진 문제 (KNOWN ISSUES)</div>
+                <ul style="padding-left: 20px; margin-top: 4px;">
+                    <li>메이플 롯지는 현재 Winter's Jest 맵 로테이션에 포함되어 있지 않습니다.</li>
+                    <li>42 엣지필드 로드에서 차고 문을 통과할 때 소리가 먹먹하게 들리는 문제가 있습니다.</li>
+                    <li>42 엣지필드 로드 차고 왼쪽 구석의 앰프가 항상 켜져 있으며 끌 수 없습니다.</li>
+                    <li>현재 선택된 오디오 출력 설정을 모노, 쿼드, 서라운드, 5.1 또는 7.1 등 다른 옵션으로 변경하면 오디오가 출력되지 않거나 매우 작아질 수 있습니다.</li>
+                    <li>42 엣지필드 로드에서 차고 문을 닫을 때 실내 및 실외 오브젝트 렌더링 문제가 발생할 수 있습니다.</li>
+                    <li>플레이어가 메뉴를 빠르게 전환하는 도중 계약을 시작하면 한 플레이어는 트럭에, 다른 플레이어는 로비에 갇힐 수 있습니다.</li>
+                    <li>게임 그래픽 품질을 중간(Medium)으로 설정하면 42 엣지필드 로드, 특히 지하실에서 빛이 새거나 그림자가 튀는 문제가 발생할 수 있습니다.</li>
+                    <li>계약을 종료한 뒤 싱글 플레이어 또는 훈련 버튼을 누르면 로비로 입장할 수 있습니다.</li>
+                    <li>사망한 뒤에도 완벽한 조사 보너스(Perfect Investigation Bonus)를 획득할 수 있는 문제가 있습니다.</li>
+                    <li>Xbox에서 성능 저하로 프레임이 떨어지면 멀티플레이 로비의 음성 입력 및 출력에도 문제가 발생할 수 있습니다.</li>
+                    <li>멀티플레이 방장이 도전 모드 장비 구성을 사용해 로비를 열고 계약을 완료한 뒤, 장비 구성은 변경하지 않은 채 난이도만 도전 모드에서 다른 난이도로 변경하고 새 계약을 시작하면 장비가 동기화되지 않을 수 있습니다. 각 플레이어에게 지급되는 장비 티어와 장비를 집거나 배치하는 동작 모두에 영향을 줍니다.</li>
+                    <li>워치 단축키를 방향 패드(D-Pad)의 왼쪽 또는 오른쪽에 지정하면 워치를 열 수 없습니다.</li>
+                </ul>
+            </div>
+            <div style="margin-top: 20px; padding-top: 12px; border-top: 1px dashed var(--card-border); text-align: right; font-size: 0.88rem; color: var(--accent-light);">
+                ✨ <strong>Korean Translated by. 뇽자</strong>
+            </div>
+        `
+    },
+
+    {
+        category: "Phasmophobia",
+        icon: "👻",
         date: "2026. 11. 24.",
         title: "파스모포비아 v0.20.0.0 - Resonance 패치 노트",
         desc: "Unity 6 전환, 그래픽·성능 개선, 다우징 로드 추가 및 유령·장비·맵 관련 대규모 수정",
