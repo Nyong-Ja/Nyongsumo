@@ -162,7 +162,7 @@ const NEWS_DATA = [
                 </ul>
             </div>
             <div style="margin-top: 20px; padding-top: 12px; border-top: 1px dashed var(--card-border); text-align: right; font-size: 0.88rem; color: var(--accent-light);">
-                ✨ <strong>Korean Translated by. 뇽자</strong>
+                ✨ <strong>Korean Translated by. 흠먐먀</strong>
             </div>
         `
     },
