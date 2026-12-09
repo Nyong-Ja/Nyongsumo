@@ -3691,3 +3691,56 @@ body.theme-light .dict-detail-content > .dict-generic-section .dict-text strong:
     overflow-y: visible !important;
     overflow-x: visible !important;
 }
+
+/* =========================================
+   메인 메뉴 균등 간격 및 구분선
+   ========================================= */
+.top-nav {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 0;
+}
+
+.top-nav .nav-tab {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 8px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.top-nav .nav-tab:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 1px;
+    height: 46%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.5);
+    pointer-events: none;
+}
+
+body.theme-light .top-nav .nav-tab:not(:last-child)::after {
+    background: rgba(71, 85, 105, 0.5);
+}
+
+@media (max-width: 1100px) {
+    .top-nav {
+        overflow-x: auto;
+        scrollbar-width: thin;
+    }
+
+    .top-nav .nav-tab {
+        flex: 0 0 auto;
+        min-width: max-content;
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+}
