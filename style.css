@@ -4152,3 +4152,27 @@ body.theme-default .overlay-promo-guide {
     width: auto;
     height: auto;
 }
+
+/* Overlay promo: reset inherited generic hero grid so both themes share identical geometry */
+.overlay-promo-hero {
+    display: block;
+    grid-template-columns: none;
+    align-items: initial;
+    min-height: 0;
+    height: auto;
+    box-sizing: border-box;
+}
+
+.overlay-promo-hero > .overlay-promo-wrap {
+    display: block;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.overlay-promo-hero .overlay-promo-content {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
