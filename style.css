@@ -3744,3 +3744,9 @@ body.theme-light .top-nav .nav-tab:not(:last-child)::after {
         padding-right: 13px;
     }
 }
+
+/* 라이트 테마 상단 사이트 설명 가독성 */
+body.theme-light .title-section .sub-title {
+    color: #475569;
+    text-shadow: none;
+}
