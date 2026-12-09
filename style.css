@@ -3858,9 +3858,9 @@ body.theme-light .dict-ghost-video-banner:hover .yt-banner-arrow {
 
 .overlay-promo-content {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(235px, .52fr) minmax(235px, .52fr);
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
     align-items: center;
-    gap: 16px;
+    gap: 24px;
     min-height: 190px;
     padding: 24px 4%;
     border: 1.5px solid #7653cf;
@@ -3944,11 +3944,16 @@ body.theme-light .dict-ghost-video-banner:hover .yt-banner-arrow {
 }
 
 .overlay-promo-actions {
-    display: contents;
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+    gap: 16px;
+    min-width: 0;
 }
 
 .overlay-promo-action {
     display: flex;
+    flex: 1 1 0;
     align-items: center;
     justify-content: center;
     gap: 16px;
@@ -4091,9 +4096,13 @@ body.theme-light .overlay-promo-download .overlay-promo-action-copy small {
     }
 
     .overlay-promo-content {
-        grid-template-columns: minmax(0, 1fr) minmax(190px, .62fr) minmax(190px, .62fr);
-        gap: 12px;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        gap: 14px;
         padding: 20px 3%;
+    }
+
+    .overlay-promo-actions {
+        gap: 10px;
     }
 
     .overlay-promo-action {
@@ -4139,7 +4148,9 @@ body.theme-light .overlay-promo-download .overlay-promo-action-copy small {
     }
 
     .overlay-promo-actions {
-        display: contents;
+        display: flex;
+        grid-column: 1 / -1;
+        gap: 10px;
     }
 
     .overlay-promo-action {
@@ -4183,6 +4194,11 @@ body.theme-light .overlay-promo-download .overlay-promo-action-copy small {
     }
 
     .overlay-promo-copy {
+        grid-column: auto;
+    }
+
+    .overlay-promo-actions {
+        flex-direction: column;
         grid-column: auto;
     }
 }
