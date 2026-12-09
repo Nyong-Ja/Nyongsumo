@@ -687,7 +687,6 @@ const EQUIPMENT_DATA = [
                 <li><a href="https://www.destructoid.com/how-to-use-dowsing-rods-in-phasmophobia/" target="_blank" rel="noopener noreferrer">Destructoid - How to use Dowsing Rods</a></li>
             </ul>
             <p class="dict-text" style="font-size:0.82rem; color:var(--text-secondary);">※ 실험 거리는 커뮤니티 측정값이며 공식 개발팀이 보증한 고정 수치가 아닙니다. 측정 방식과 게임 업데이트에 따라 차이가 발생할 수 있습니다. 위키의 실험 자료를 참고해 작성했습니다.</p>
-            <p class="dict-text" style="text-align:right; margin-top:10px;">번역: 흠먐먀</p>
         `
     },
 ];
