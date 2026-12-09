@@ -8,7 +8,7 @@ const EQUIPMENT_DATA = [
     {
         name: "EMF 리더",
         category: "증거 확인 / 정보 수집",
-        t1: "Tier 1: 탐지 1.7m / 아날로그 바늘 / 비전자기기 아님",
+        t1: "Tier 1: 탐지 1.7m / 아날로그 바늘 / 전자기기",
         t2: "Tier 2: 탐지 2m / 5단계 LED + 소리 / 전자기기",
         t3: "Tier 3: 탐지 3.5m / 최대 3개 EMF 지점 추적 / 거리·방향 표시 / 전자기기",
         isDetailed: true,
@@ -29,9 +29,9 @@ const EQUIPMENT_DATA = [
     {
         name: "도트 프로젝터",
         category: "증거 확인",
-        t1: "Tier 1: 5m / 좁은 빔 / 휴대 가능 / 켜서 들고 있으면 사냥 중 유령을 유인",
-        t2: "Tier 2: 2.5m / 구형 주변광 / 설치형",
-        t3: "Tier 3: 7m / 넓은 빔 / 회전 스캔 / 회전 중 상호작용으로 현재 각도에서 정지",
+        t1: "Tier 1: 7.5m 길이·30° 원뿔 / 휴대 및 설치 가능",
+        t2: "Tier 2: 반경 2.4m 구형 필드 / 벽·천장·바닥 설치",
+        t3: "Tier 3: 7m 길이·54° 원뿔 / 자동 회전 스캔 / 상호작용으로 회전 정지",
         isDetailed: true,
         detailedHtml: `<div class="dict-section-title">1. 장비 기본 정보 및 해금</div>
 <div style="overflow-x:auto;margin-bottom:12px;"><table style="width:100%;border-collapse:collapse;font-size:.88rem;text-align:left;"><thead><tr style="border-bottom:1.5px solid var(--accent-vibrant);color:var(--accent-light);"><th style="padding:7px;">항목</th><th style="padding:7px;">Tier I</th><th style="padding:7px;">Tier II</th><th style="padding:7px;">Tier III</th></tr></thead><tbody>
@@ -50,9 +50,9 @@ const EQUIPMENT_DATA = [
     {
         name: "자외선 라이트",
         category: "증거 확인",
-        t1: "Tier 1: 좁은 빔 / UV 충전 5초 / 전자기기",
-        t2: "Tier 2: 형광봉 / 지속 60초 후 밝기 감소 / UV 충전 10초 / 비전자기기",
-        t3: "Tier 3: 넓은 빔 / UV 충전 1.5초 / 전자기기",
+        t1: "Tier 1: 좁은 UV 빔 / 전자기기",
+        t2: "Tier 2: 형광봉 / 60초 후 10초 동안 절반 밝기로 감소 / 흔들어 밝기 회복 / 비전자기기",
+        t3: "Tier 3: 넓은 UV 빔 / 짧은 충전 시간 / 전자기기",
         isDetailed: true,
         detailedHtml: `<div class="dict-section-title">1. 장비 기본 정보 및 해금</div>
 <div style="overflow-x:auto;margin-bottom:12px;"><table style="width:100%;border-collapse:collapse;font-size:.88rem;text-align:left;"><thead><tr style="border-bottom:1.5px solid var(--accent-vibrant);color:var(--accent-light);"><th style="padding:7px;">항목</th><th style="padding:7px;">Tier I</th><th style="padding:7px;">Tier II</th><th style="padding:7px;">Tier III</th></tr></thead><tbody>
@@ -386,9 +386,9 @@ const EQUIPMENT_DATA = [
     {
         name: "사운드 레코더",
         category: "정보 수집 / 음성 녹음",
-        t1: "Tier 1: 3m / 기본 녹음",
-        t2: "Tier 2: 5m / 화면 표시 / 정확도 향상",
-        t3: "Tier 3: 5m / 거리·방향 표시",
+        t1: "Tier 1: 감지 5m / 실제 녹음 1m",
+        t2: "Tier 2: 감지 6.5m / 실제 녹음 1.5m / 화면 표시",
+        t3: "Tier 3: 감지 7.5m / 실제 녹음 2m / 거리·방향 표시",
         isDetailed: true,
         detailedHtml: `<div class="dict-section-title">1. 장비 기본 정보 및 해금</div>
 <div style="overflow-x:auto;margin-bottom:12px;"><table style="width:100%;border-collapse:collapse;font-size:.88rem;text-align:left;"><thead><tr style="border-bottom:1.5px solid var(--accent-vibrant);color:var(--accent-light);"><th style="padding:7px;">항목</th><th style="padding:7px;">Tier I</th><th style="padding:7px;">Tier II</th><th style="padding:7px;">Tier III</th></tr></thead><tbody>
