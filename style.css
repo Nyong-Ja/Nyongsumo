@@ -4193,3 +4193,360 @@ body.theme-default .overlay-promo-guide {
         top: 70px;
     }
 }
+
+
+/* =========================================================
+   🎁 드롭스 탭 (Twitch Drops)
+   기존 카드·배지·배너 스타일과 테마 변수만 사용 → 3개 테마 공통 동작
+   ========================================================= */
+.drops-wrap {
+    display: block;
+}
+
+.drops-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 18px;
+    margin-bottom: 22px;
+    align-items: stretch;
+}
+
+.drops-panel {
+    background-color: var(--card-bg);
+    border: 1.5px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    color: var(--text-primary);
+}
+
+.drops-status-panel.is-active {
+    border-color: var(--accent-green);
+}
+
+.drops-panel-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent-light);
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--card-border);
+}
+
+/* 현재 상태 패널 */
+.drops-now-item {
+    background-color: var(--inner-card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+}
+
+.drops-now-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 3px;
+}
+
+.drops-now-reward {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.drops-now-meta {
+    margin-top: 4px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.drops-now-meta strong {
+    color: var(--accent-green);
+}
+
+.drops-now-foot {
+    margin-top: 12px;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+/* 받는 방법 패널 */
+.drops-steps {
+    list-style: none;
+    counter-reset: drops-step;
+    display: grid;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.drops-steps li {
+    counter-increment: drops-step;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.55;
+    font-size: 0.96rem;
+}
+
+.drops-steps li::before {
+    content: counter(drops-step);
+    flex: 0 0 24px;
+    height: 24px;
+    margin-top: 1px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #ffffff;
+    background-color: var(--accent-vibrant);
+    border: 1px solid var(--accent-light);
+}
+
+.drops-steps strong {
+    color: var(--accent-light);
+}
+
+.drops-tips {
+    list-style: none;
+    display: grid;
+    gap: 5px;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    background-color: var(--inner-card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+/* 캠페인 목록 */
+.drops-section-title {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent-light);
+}
+
+.drops-count {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.drops-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 18px;
+}
+
+.drop-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: var(--card-bg);
+    border: 1.5px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.1rem 1.2rem 1.2rem;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    color: var(--text-primary);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.drop-card:hover {
+    border-color: var(--accent-light);
+    box-shadow: 0 10px 24px var(--accent-glow);
+    transform: translateY(-3px);
+}
+
+.drop-card.is-active {
+    border-color: var(--accent-green);
+}
+
+.drop-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.drop-status {
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+
+.drop-status--active {
+    background-color: rgba(52, 211, 153, 0.16);
+    color: var(--accent-green);
+    border-color: var(--accent-green);
+}
+
+.drop-status--upcoming {
+    background-color: rgba(109, 76, 251, 0.18);
+    color: var(--accent-light);
+    border-color: var(--accent-vibrant);
+}
+
+.drop-status--ended {
+    background-color: var(--inner-card-bg);
+    color: var(--text-secondary);
+    border-color: var(--card-border);
+}
+
+.drop-type {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.drop-reward {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--accent-light);
+}
+
+.drop-reward-icon {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    font-size: 1.3rem;
+    background-color: var(--inner-card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+}
+
+.drop-campaign {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+.drop-facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 7px 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--card-border);
+    font-size: 0.94rem;
+    line-height: 1.5;
+}
+
+.drop-facts dt {
+    font-weight: 700;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.drop-facts dd {
+    color: var(--text-primary);
+    word-break: keep-all;
+}
+
+.drop-note {
+    padding: 9px 12px;
+    background-color: var(--inner-card-bg);
+    border-left: 3px solid var(--accent-light);
+    border-radius: 6px;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    word-break: keep-all;
+}
+
+.drop-link {
+    margin-top: auto;
+    align-self: flex-start;
+    padding: 7px 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--accent-light);
+    text-decoration: none;
+    border: 1px solid var(--accent-light);
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.drop-link:hover {
+    background-color: var(--accent-light);
+    color: var(--bg-color);
+}
+
+@media (max-width: 900px) {
+    .drops-hero {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .drops-grid {
+        grid-template-columns: 1fr;
+    }
+    .drop-facts {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+    .drop-facts dd {
+        margin-bottom: 8px;
+    }
+}
+
+/* 드롭스: 상태 패널 하단 요약 / 단계 목록 보정 */
+.drops-status-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.drops-steps li > span {
+    flex: 1 1 auto;
+    min-width: 0;
+    word-break: keep-all;
+}
+
+.drops-summary {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--card-border);
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+}
+
+.drops-summary-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.drops-summary-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.drops-chip {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    color: var(--text-primary);
+    background-color: var(--inner-card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+}
+
+.drops-chip strong {
+    margin-left: 4px;
+    color: var(--accent-light);
+}

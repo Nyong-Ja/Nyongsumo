@@ -635,25 +635,135 @@ function renderApocalypse() {
 function renderDrops() {
     const container = document.getElementById('drops-container');
     if (!container || typeof DROPS_DATA === 'undefined') return;
-    container.innerHTML = '';
 
-    DROPS_DATA.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'guide-card';
-        card.innerHTML = `
-            <div class="guide-card-title">🎁 ${item.title}</div>
-            <div style="font-size: 0.85rem; color: var(--accent-light); margin-bottom: 8px;">📅 기간: ${item.period} (${item.date})</div>
-            <div class="guide-card-body" style="margin-bottom: 12px;">${item.content}</div>
-            <a href="${item.url}" target="_blank" class="weekly-yt-banner-btn" style="padding: 8px 12px;">
-                <span class="yt-banner-icon">🌐</span>
-                <div class="yt-banner-textbox">
-                    <div class="yt-banner-title" style="font-size: 0.92rem;">공식 트위치 드롭스 안내 페이지</div>
-                </div>
-                <span class="yt-banner-arrow" style="font-size: 0.85rem; padding: 4px 8px;">이동 ➔</span>
-            </a>
+    const esc = (s) => String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const STATUS_LABEL = { active: '🟢 진행 중', upcoming: '🕒 예정', ended: '종료' };
+    const TYPE_LABEL = { outfit: '의상', idcard: 'ID 카드 · 배지', charm: '장식품' };
+    const OFFICIAL_NEWS = 'https://kineticgames.co.uk/news';
+    const OFFICIAL_GUIDE = 'https://www.kineticgames.co.uk/twitch-drops';
+
+    // 방문자 시계 기준으로 진행 중 / 예정 / 종료를 자동 판정하고 최신순으로 정렬
+    const now = Date.now();
+    const items = DROPS_DATA.map(item => {
+        const start = Date.parse(item.start);
+        const end = Date.parse(item.end);
+        let status = 'ended';
+        if (now < start) status = 'upcoming';
+        else if (now <= end) status = 'active';
+        return Object.assign({}, item, { _start: start, _end: end, _status: status });
+    }).sort((a, b) => b._start - a._start);
+
+    const active = items.filter(i => i._status === 'active');
+    const upcoming = items.filter(i => i._status === 'upcoming').reverse();
+    const lastEnded = items.find(i => i._status === 'ended');
+
+    const remainText = (end) => {
+        const ms = Math.max(0, end - now);
+        const days = Math.floor(ms / 86400000);
+        const hours = Math.floor((ms % 86400000) / 3600000);
+        if (days > 0) return `약 ${days}일 ${hours}시간 남음`;
+        const mins = Math.floor((ms % 3600000) / 60000);
+        return hours > 0 ? `약 ${hours}시간 ${mins}분 남음` : `${mins}분 남음`;
+    };
+
+    // ── 상단: 현재 상태 패널 ──
+    let statusHtml;
+    if (active.length > 0) {
+        statusHtml = `
+            <div class="drops-panel-title">🟢 지금 받을 수 있는 드롭</div>
+            ${active.map(i => `
+                <div class="drops-now-item">
+                    <div class="drops-now-reward">${esc(i.icon)} ${esc(i.reward)}</div>
+                    <div class="drops-now-meta">${esc(i.requirement)} · <strong>${remainText(i._end)}</strong></div>
+                </div>`).join('')}
         `;
-        container.appendChild(card);
-    });
+    } else {
+        const nextItem = upcoming[0];
+        statusHtml = `
+            <div class="drops-panel-title">📭 현재 진행 중인 드롭이 없어요</div>
+            ${nextItem ? `
+                <div class="drops-now-item">
+                    <div class="drops-now-label">다음 예정</div>
+                    <div class="drops-now-reward">${esc(nextItem.icon)} ${esc(nextItem.reward)}</div>
+                    <div class="drops-now-meta">${esc(nextItem.periodText)}</div>
+                </div>` : ''}
+            ${lastEnded ? `
+                <div class="drops-now-item">
+                    <div class="drops-now-label">가장 최근 드롭</div>
+                    <div class="drops-now-reward">${esc(lastEnded.icon)} ${esc(lastEnded.reward)}</div>
+                    <div class="drops-now-meta">${esc(lastEnded.periodText)}${lastEnded.kst ? ' · 한국 시간 ' + esc(lastEnded.kst) : ''}</div>
+                </div>` : ''}
+            <p class="drops-now-foot">새 드롭이 공지되면 이곳에 정리됩니다.</p>
+        `;
+    }
+
+    // ── 상단: 받는 방법 패널 ──
+    const howtoHtml = `
+        <div class="drops-panel-title">🎮 드롭 받는 방법</div>
+        <ol class="drops-steps">
+            <li><span>게임 메인 메뉴의 <strong>Twitch Drops</strong> 아이콘 → <strong>Connect</strong>를 눌러 연결 코드를 받아요.</span></li>
+            <li><span>시청할 계정으로 로그인한 뒤 <strong>twitch.tv/activate</strong>에 코드를 입력하고 승인해요.</span></li>
+            <li><span>게임에 <strong>Connection Good!</strong>이 뜨면 연결 완료예요. 아이콘에 빨간 느낌표가 있으면 연결에 문제가 있는 거예요.</span></li>
+            <li><span>드롭이 켜진 파스모포비아 방송을 기간 안에 공지된 시간(대부분 <strong>누적 2시간</strong>)만큼 보고, Twitch의 드롭 인벤토리에서 <strong>Claim</strong> 해요.</span></li>
+        </ol>
+        <ul class="drops-tips">
+            <li>💡 Twitch에서 Claim해야 보상이 게임 안에 나타나요.</li>
+            <li>💡 여러 방송을 동시에 틀어도 시청 시간은 늘지 않아요.</li>
+            <li>💡 진행률은 실시간이 아니라서 새로고침해야 갱신되고, 집계 오류가 가끔 있어요.</li>
+        </ul>
+        <a href="${OFFICIAL_GUIDE}" target="_blank" rel="noopener noreferrer" class="weekly-yt-banner-btn">
+            <span class="yt-banner-icon">🌐</span>
+            <div class="yt-banner-textbox">
+                <div class="yt-banner-title">공식 Twitch Drops 연결 가이드</div>
+                <div class="yt-banner-sub">Kinetic Games 공식 안내 페이지</div>
+            </div>
+            <span class="yt-banner-arrow">이동 ➔</span>
+        </a>
+    `;
+
+    // ── 하단: 캠페인 카드 ──
+    const cardsHtml = items.map(i => `
+        <article class="drop-card is-${i._status}">
+            <div class="drop-card-head">
+                <span class="drop-status drop-status--${i._status}">${STATUS_LABEL[i._status]}</span>
+                <span class="drop-type">${esc(TYPE_LABEL[i.type] || '')}</span>
+            </div>
+            <div class="drop-reward"><span class="drop-reward-icon" aria-hidden="true">${esc(i.icon)}</span>${esc(i.reward)}</div>
+            <div class="drop-campaign">${esc(i.campaign)}</div>
+            <dl class="drop-facts">
+                <dt>📅 기간</dt><dd>${esc(i.periodText)}</dd>
+                ${i.kst ? `<dt>🕘 한국 시간</dt><dd>${esc(i.kst)}</dd>` : ''}
+                <dt>⏱ 조건</dt><dd>${esc(i.requirement)}</dd>
+            </dl>
+            ${i.note ? `<p class="drop-note">${esc(i.note)}</p>` : ''}
+            <a class="drop-link" href="${esc(i.url || OFFICIAL_NEWS)}" target="_blank" rel="noopener noreferrer">공식 공지 보기 ➔</a>
+        </article>
+    `).join('');
+
+    // ── 상단: 드롭 종류 요약 + 새 공지 확인 링크 (상태 패널 하단) ──
+    const typeCount = items.reduce((m, i) => { m[i.type] = (m[i.type] || 0) + 1; return m; }, {});
+    const summaryHtml = `
+        <div class="drops-summary">
+            <div class="drops-summary-title">지금까지 열린 드롭 종류</div>
+            <div class="drops-summary-chips">
+                ${Object.keys(TYPE_LABEL).filter(k => typeCount[k]).map(k =>
+                    `<span class="drops-chip">${TYPE_LABEL[k]} <strong>${typeCount[k]}</strong></span>`).join('')}
+            </div>
+            <a class="drop-link" href="${OFFICIAL_NEWS}" target="_blank" rel="noopener noreferrer">공식 뉴스에서 새 드롭 확인 ➔</a>
+        </div>
+    `;
+
+    container.innerHTML = `
+        <section class="drops-hero">
+            <div class="drops-panel drops-status-panel ${active.length > 0 ? 'is-active' : ''}">${statusHtml}${summaryHtml}</div>
+            <div class="drops-panel drops-howto">${howtoHtml}</div>
+        </section>
+        <div class="drops-section-title">🎁 드롭 캠페인 목록 <span class="drops-count">총 ${items.length}회</span></div>
+        <div class="drops-grid">${cardsHtml}</div>
+    `;
 }
 
 // 8. 핵심 공략 렌더링
